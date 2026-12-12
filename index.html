@@ -1,0 +1,564 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Thevanjith Deelana portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal portfolio website of Thevanjith Deelana, a first-year cyber security undergraduate at Sri Lanka Technology Campus, written for university and scholarship applications. Animated hero with portrait, about, education journey to 2030, certificates, experience with the Leo Club, learning roadmap, goals, CV download and contact links. Light and dark theme with teal and amber accents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: sticky top bar with scroll progress, split hero (text + portrait with scan line), then single-column sections that rise in on scroll. */
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#4A586B; --line:#CBD3DC;
+  --accent:#0A6C74; --accent-ink:#FFFFFF; --accent-soft:#D6ECEE; --signal:#B4540A; --signal-soft:#F7E6D6;
+  --bar:#EDF0F3;
+  --font-display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B121C; --surface:#121C2A; --ink:#E6ECF3; --muted:#9AA9BC; --line:#243247;
+    --accent:#5CC8C0; --accent-ink:#06222A; --accent-soft:#12303A; --signal:#F0A35E; --signal-soft:#3A2A1A;
+    --bar:#0B121C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B121C; --surface:#121C2A; --ink:#E6ECF3; --muted:#9AA9BC; --line:#243247;
+  --accent:#5CC8C0; --accent-ink:#06222A; --accent-soft:#12303A; --signal:#F0A35E; --signal-soft:#3A2A1A;
+  --bar:#0B121C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.6; margin:0}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); background:var(--bar); z-index:20}
+.in{max-width:920px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal); outline-offset:3px; border-radius:2px}
+.ph{border-bottom:1px dashed var(--signal)}
+.mono{font-family:var(--font-mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+p{margin:0 0 16px; max-width:68ch}
+h3{font-family:var(--font-display); margin:0}
+
+/* Top bar */
+.bar{position:sticky; top:env(safe-area-inset-top, 0px); z-index:10; background:var(--bar); border-bottom:1px solid var(--line)}
+.bar .in{display:flex; align-items:center; gap:20px; min-height:56px}
+.brand{font-family:var(--font-display); font-weight:700; font-size:1.15rem; color:var(--ink); text-decoration:none; flex:none}
+.brand span{color:var(--accent)}
+.links{display:flex; gap:4px 18px; overflow-x:auto; min-width:0; font-family:var(--font-mono); font-size:.82rem; scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{color:var(--ink); text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; white-space:nowrap; transition:border-color .2s, color .2s}
+.links a:hover,.links a.active{border-bottom-color:var(--accent); color:var(--accent)}
+.prog{position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:left}
+
+/* Hero */
+.hero{
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:40px 40px, 40px 40px;
+  background-color:var(--surface);
+  border-bottom:1px solid var(--line);
+  animation:drift 24s linear infinite;
+}
+@keyframes drift{to{background-position:40px 40px, 40px 40px}}
+.hero-in{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:44px; align-items:center; padding-block:56px 52px}
+.r{animation:rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i, 0) * 110ms)}
+@keyframes rise{from{opacity:0; transform:translateY(22px)}to{opacity:1; transform:none}}
+.badge{display:inline-flex; align-items:center; gap:10px; padding:6px 12px; background:var(--accent-soft); border:1px solid var(--accent); font-family:var(--font-mono); font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; width:fit-content}
+.badge i{width:8px; height:8px; border-radius:50%; background:var(--accent); animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25; transform:scale(1.5)}}
+h1{font-family:var(--font-display); font-weight:700; font-size:clamp(2.3rem, 7vw, 3.9rem); line-height:1.04; margin:18px 0 6px; text-wrap:balance; letter-spacing:-.01em}
+h1 em{font-style:normal; color:var(--accent)}
+.role{font-family:var(--font-display); font-weight:600; font-size:1.35rem; margin:0 0 6px}
+.exploring{margin:0 0 18px; min-height:1.4em; text-transform:none; letter-spacing:.02em; font-size:.92rem}
+.exploring b{color:var(--accent); font-weight:500}
+.caret{display:inline-block; width:2px; height:1em; background:var(--accent); vertical-align:-2px; margin-left:2px; animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:1.1rem; margin-bottom:24px}
+.btns{display:flex; flex-wrap:wrap; gap:12px}
+.btn{display:inline-block; padding:11px 20px; font-weight:600; text-decoration:none; border:2px solid var(--ink); color:var(--ink); background:transparent; transition:transform .18s, box-shadow .18s}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.btn:hover{transform:translateY(-3px); box-shadow:0 6px 0 var(--signal)}
+.id{background:var(--bg); border:1px solid var(--ink); padding:14px; display:grid; gap:14px; box-shadow:8px 8px 0 var(--accent); max-width:380px; justify-self:center; width:100%}
+.photo{margin:0; position:relative; overflow:hidden; aspect-ratio:4/5; background:#fff}
+.photo img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top}
+.photo::after{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, transparent, var(--accent), transparent); box-shadow:0 0 16px var(--accent); animation:scan 5.5s ease-in-out infinite; pointer-events:none}
+@keyframes scan{0%{top:0; opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 3px); opacity:0}}
+.id dl{margin:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 14px}
+.id dt{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.id dd{margin:0; font-weight:500; font-size:.92rem; overflow-wrap:anywhere}
+
+/* Sections and reveal on scroll */
+section{padding-block:60px 8px}
+section + section{border-top:1px solid var(--line)}
+h2{font-family:var(--font-display); font-weight:700; font-size:1.8rem; margin:0 0 6px; text-wrap:balance}
+.sub{margin:0 0 28px; color:var(--muted); max-width:62ch}
+.anim .rv{opacity:.35; transform:translateY(20px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d, 0ms)}
+.anim .rv.show{opacity:1; transform:none}
+.stagger > .rv:nth-child(2){--d:100ms}
+.stagger > .rv:nth-child(3){--d:200ms}
+.stagger > .rv:nth-child(4){--d:300ms}
+
+/* About */
+.two{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; padding-bottom:40px}
+.panel{background:var(--surface); border:1px solid var(--line); padding:20px; min-width:0; transition:border-color .2s, transform .2s}
+.panel:hover{border-color:var(--accent); transform:translateY(-3px)}
+.panel h3{font-size:1.1rem; margin-bottom:12px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+.chips li{font-family:var(--font-mono); font-size:.78rem; padding:4px 10px; background:var(--accent-soft)}
+.chips.amber li{background:var(--signal-soft)}
+
+/* Education journey */
+.uni{background:var(--surface); border:1px solid var(--line); padding:22px; margin-bottom:20px; display:grid; gap:6px}
+.uni h3{font-size:1.3rem}
+.uni .when{font-family:var(--font-mono); font-size:.8rem; color:var(--muted)}
+.journey{margin:0 0 40px; padding:22px 22px 18px; background:var(--surface); border:1px solid var(--line)}
+.track{position:relative; height:10px; background:var(--line); margin:34px 0 10px}
+.fill{position:absolute; inset:0 auto 0 0; width:0; background:var(--accent); transition:width 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.show .fill{width:var(--w)}
+.here{position:absolute; top:-30px; left:var(--w); transform:translateX(-50%); font-family:var(--font-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; background:var(--signal); color:#fff; padding:2px 8px; white-space:nowrap; opacity:0; transition:opacity .4s 1.6s}
+:root[data-theme="dark"] .here{color:#1A1006}
+.show .here{opacity:1}
+.ticks{display:grid; grid-template-columns:repeat(4,1fr); font-family:var(--font-mono); font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+.ticks span:last-child{text-align:right}
+.ticks span:nth-child(2),.ticks span:nth-child(3){text-align:center}
+
+/* Contact form */
+.contact-grid{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px; align-items:start; padding-bottom:40px}
+.contact-grid .contact{grid-template-columns:1fr; padding-bottom:0}
+.form{background:var(--surface); border:1px solid var(--line); padding:22px; display:grid; gap:14px; min-width:0}
+.form h3{font-size:1.2rem}
+.form label{display:grid; gap:6px; font-weight:500; font-size:.92rem}
+.form input,.form textarea{font:inherit; padding:10px 12px; background:var(--bg); color:var(--ink); border:1px solid var(--line); width:100%; min-width:0; border-radius:0}
+.form input:focus,.form textarea:focus{outline:3px solid var(--accent); outline-offset:1px}
+.form textarea{resize:vertical; min-height:120px}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+button.btn{font:inherit; font-weight:600; cursor:pointer}
+.form-note{margin:0; font-size:.85rem; color:var(--muted); max-width:none}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr} .row2{grid-template-columns:1fr}}
+
+/* Schools and certificates */
+.schools{list-style:none; margin:0 0 40px; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+.schools li{background:var(--surface); border:1px solid var(--line); padding:18px; display:grid; gap:4px; min-width:0; transition:border-color .2s, transform .2s}
+.schools li:hover{border-color:var(--accent); transform:translateY(-3px)}
+.schools h3{font-size:1.1rem}
+.schools p{margin:0; color:var(--muted)}
+.certs{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; padding:0 0 40px; margin:0; list-style:none}
+.certs li{background:var(--surface); border:1px solid var(--line); padding:20px; display:grid; gap:6px; align-content:start; min-width:0; transition:border-color .2s, transform .2s}
+.certs li:hover{border-color:var(--accent); transform:translateY(-3px)}
+.certs strong{font-family:var(--font-display); font-size:1.1rem}
+.certs .by{color:var(--muted); font-size:.9rem}
+.pill.done{background:var(--accent-soft)}
+@media (prefers-reduced-motion: reduce){.schools li,.certs li{transition:none} .schools li:hover,.certs li:hover{transform:none}}
+
+/* Experience */
+.exp{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:24px; align-items:start; padding-bottom:40px}
+.role-card{background:var(--surface); border:1px solid var(--line); padding:22px; display:grid; gap:8px; min-width:0}
+.role-card h3{font-size:1.5rem}
+.role-card .org{font-weight:600; color:var(--accent)}
+.role-card .when{font-family:var(--font-mono); font-size:.8rem; color:var(--muted)}
+.team{margin:0; background:var(--surface); border:1px solid var(--line); padding:8px; min-width:0}
+.team img{display:block; width:100%; height:auto}
+.team figcaption{font-size:.85rem; color:var(--muted); padding:10px 6px 4px}
+.anim .team.rv img{clip-path:inset(0 55% 0 0); transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1) .2s}
+.anim .team.rv.show img{clip-path:inset(0 0 0 0)}
+@media (max-width:760px){.exp{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.anim .team.rv img{clip-path:none; transition:none}}
+
+/* Roadmap */
+.road{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; padding-bottom:40px}
+.stage{background:var(--surface); border:1px solid var(--line); padding:24px 20px 20px; position:relative; min-width:0; transition:transform .2s, border-color .2s}
+.stage:hover{transform:translateY(-3px); border-color:var(--accent)}
+.stage::before{content:""; position:absolute; top:-1px; left:-1px; height:4px; width:0; background:var(--accent); transition:width 1.2s cubic-bezier(.2,.7,.2,1) .3s}
+.stage.show::before{width:calc(100% + 2px)}
+.stage:nth-child(2)::before{background:var(--signal)}
+.stage:nth-child(3)::before{background:var(--ink)}
+.stage .mono{display:block; margin-bottom:4px}
+.stage h3{font-size:1.2rem; margin-bottom:12px}
+.stage ul{margin:0; padding-left:18px; display:grid; gap:6px}
+
+/* Plans */
+.plans{display:grid; gap:16px; padding-bottom:40px}
+article.plan{background:var(--surface); border:1px solid var(--line); padding:22px; display:grid; gap:8px; min-width:0; transition:border-color .2s, transform .2s}
+article.plan:hover{border-color:var(--accent); transform:translateY(-3px)}
+article.plan h3{font-size:1.25rem}
+article.plan p{margin:0}
+.pill{font-family:var(--font-mono); font-size:.7rem; padding:2px 8px; text-transform:uppercase; letter-spacing:.06em; width:fit-content; background:var(--signal-soft)}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
+.tags li{font-family:var(--font-mono); font-size:.72rem; padding:2px 8px; background:var(--accent-soft)}
+
+/* Contact */
+.contact{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; padding-bottom:40px}
+.contact > div{background:var(--surface); border:1px solid var(--line); padding:16px; min-width:0; overflow-wrap:anywhere; transition:border-color .2s, transform .2s}
+.contact > div:hover{border-color:var(--accent); transform:translateY(-3px)}
+.contact .mono{display:block; margin-bottom:4px}
+.copy{margin-top:10px; font:inherit; font-size:.82rem; padding:4px 10px; background:transparent; border:1px solid var(--ink); color:var(--ink); cursor:pointer; transition:background .2s}
+.copy:hover{background:var(--accent-soft)}
+footer{border-top:1px solid var(--line); padding-block:24px 48px; color:var(--muted); font-size:.88rem}
+footer .in{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px}
+
+@media (max-width:760px){
+  .hero-in{grid-template-columns:1fr; padding-block:36px 40px; gap:32px}
+  section{padding-block:46px 4px}
+  article.plan{padding:18px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .hero,.r,.badge i,.caret,.photo::after{animation:none}
+  .photo::after{display:none}
+  .anim .rv{opacity:1; transform:none; transition:none}
+  .fill{width:var(--w); transition:none}
+  .here{opacity:1; transition:none}
+  .stage::before{width:calc(100% + 2px); transition:none}
+  .btn,.panel,.stage,article.plan,.contact > div{transition:none}
+  .btn:hover,.panel:hover,.stage:hover,article.plan:hover,.contact > div:hover{transform:none}
+}
+</style>
+
+<div class="bar">
+  <div class="in">
+    <a class="brand" href="#top">TD<span>/</span>sec</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#experience">Experience</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#goals">Goals</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</div>
+
+<div class="hero" id="top">
+  <div class="in hero-in">
+    <div>
+      <span class="badge r" style="--i:0"><i aria-hidden="true"></i>Open to scholarships and mentorship</span>
+      <h1 class="r" style="--i:1">Hi, I'm <em>Thevanjith Deelana</em></h1>
+      <p class="role r" style="--i:2">Cyber Security Undergraduate</p>
+      <p class="mono exploring r" style="--i:3">Exploring: <b id="typed">network security</b><span class="caret" aria-hidden="true"></span></p>
+      <p class="lead r" style="--i:4">First-year student at Sri Lanka Technology Campus, building strong foundations in programming, computer systems and internet technologies, one module at a time.</p>
+      <div class="btns r" style="--i:5">
+        <a class="btn primary" href="#roadmap">See my roadmap</a>
+        <a class="btn" id="cv-link" href="#contact">Request my CV</a>
+        <a class="btn" href="#contact">Contact me</a>
+        <a class="btn" href="https://linkedin.com/in/thevanjith-deelana-8166a0436" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="id r" style="--i:3">
+      <figure class="photo">
+        <img src="photo.jpg" width="720" height="900" alt="Portrait of Thevanjith Deelana in a black suit and blue tie" fetchpriority="high">
+      </figure>
+      <dl>
+        <div><dt>Degree</dt><dd>Cyber Security</dd></div>
+        <div><dt>University</dt><dd>SLTC</dd></div>
+        <div><dt>Now</dt><dd>Year 1, Semester 2</dd></div>
+        <div><dt>Graduating</dt><dd>2030</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<main class="in">
+  <section id="about">
+    <h2 class="rv">About me</h2>
+    <p class="sub rv">A short introduction for admissions and scholarship reviewers.</p>
+    <p class="rv">I am a first-year cyber security student at Sri Lanka Technology Campus (SLTC), currently in my second semester. I am building my foundations in programming, computer systems and internet technologies, and I learn best by trying things hands-on.</p>
+    <p class="rv">Alongside my studies I serve as Editor of the Leo Club of SLTC, where I design flyers and edit videos. It has taught me to work in a team and meet deadlines.</p>
+    <p class="rv">I have completed diplomas in information technology and English, but I do not have finished cyber security projects or certifications yet. This page shows where I am starting and what I plan to do next, and I will update it as I complete each step.</p>
+    <div class="two stagger">
+      <div class="panel rv">
+        <h3>Interests</h3>
+        <ul class="chips"><li>Network security</li><li>Ethical hacking</li><li>Defending systems</li><li>Secure coding</li></ul>
+      </div>
+      <div class="panel rv">
+        <h3>Currently learning</h3>
+        <ul class="chips amber"><li>Object-oriented programming</li><li>Data technologies</li><li>Software design</li><li>Professional practice</li></ul>
+      </div>
+      <div class="panel rv">
+        <h3>Creative skills</h3>
+        <ul class="chips"><li>Flyer design</li><li>Video editing</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="rv">Education</h2>
+    <p class="sub rv">Where I study and how far along I am.</p>
+    <div class="uni rv">
+      <h3>Cyber Security, undergraduate degree</h3>
+      <div class="when">Sri Lanka Technology Campus (SLTC) · Expected graduation 2030</div>
+      <p style="margin:6px 0 0">Currently in Year 1, Semester 2.</p>
+    </div>
+    <h3 class="rv" style="font-size:1.2rem; margin-bottom:14px">Modules</h3>
+    <div class="two stagger" style="padding-bottom:28px">
+      <div class="panel rv">
+        <h3>Completed, Semester 1</h3>
+        <ul class="chips"><li>Programming Concepts</li><li>Computer Systems</li><li>Internet Technologies</li><li>Mathematics for Computing (with Programming)</li><li>Introductory Calculus</li></ul>
+      </div>
+      <div class="panel rv">
+        <h3>In progress, Semester 2</h3>
+        <ul class="chips amber"><li>Object Oriented Programming</li><li>Data Technologies</li><li>Entrepreneurship &amp; Start-up Culture</li><li>Professional Practice</li><li>Business Analysis and Software Design</li></ul>
+      </div>
+    </div>
+    <div class="journey rv" style="--w:14%">
+      <div class="track"><div class="fill"></div><div class="here">You are here</div></div>
+      <div class="ticks" aria-hidden="true"><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4 · 2030</span></div>
+    </div>
+    <h3 class="rv" style="font-size:1.2rem; margin-bottom:14px">Before university</h3>
+    <ol class="schools stagger">
+      <li class="rv">
+        <span class="mono">2024</span>
+        <h3>G.C.E. Advanced Level, Mathematics stream</h3>
+        <p>Co/Defence Services College</p>
+      </li>
+      <li class="rv">
+        <span class="mono">2021 (2022)</span>
+        <h3>G.C.E. Ordinary Level</h3>
+        <p>Co/Defence Services College</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="certificates">
+    <h2 class="rv">Certificates</h2>
+    <p class="sub rv">Two diplomas completed at Esoft Metro Campus in 2023.</p>
+    <ul class="certs stagger">
+      <li class="rv"><span class="pill done">Completed</span><strong>Diploma in Information Technology (DiTECH)</strong><span class="by">Esoft Metro Campus · 2023 · Pearson certified</span></li>
+      <li class="rv"><span class="pill done">Completed</span><strong>Diploma in English (DiE)</strong><span class="by">Esoft Metro Campus · 2023</span></li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2 class="rv">Experience</h2>
+    <p class="sub rv">Leadership and teamwork outside the lecture hall.</p>
+    <div class="exp">
+      <div class="role-card rv">
+        <span class="pill">Current role</span>
+        <h3>Editor</h3>
+        <div class="org">Leo Club of SLTC</div>
+        <div class="when">Sep 2026 to present · On-site</div>
+        <p style="margin:6px 0 0">I design flyers and edit videos for the club.</p>
+      </div>
+      <figure class="team rv">
+        <img src="experience.jpg" width="1200" height="800" loading="lazy" alt="Ten members of the Leo Club of SLTC standing in a row on a grassy slope at the Stellar '26 installation ceremony">
+        <figcaption>Leo Club of SLTC at the Stellar '26 11th Installation Ceremony. Photo: Media Unit, Sri Lanka Technology Campus.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <h2 class="rv">Learning roadmap</h2>
+    <p class="sub rv">The modules I am taking now and the ones that follow in my degree.</p>
+    <div class="road stagger">
+      <div class="stage rv">
+        <span class="mono">Now</span>
+        <h3>Current modules</h3>
+        <ul><li>Object Oriented Programming</li><li>Data Technologies</li><li>Entrepreneurship &amp; Start-up Culture</li><li>Professional Practice</li><li>Business Analysis and Software Design</li></ul>
+      </div>
+      <div class="stage rv">
+        <span class="mono">Next</span>
+        <h3>Upcoming modules</h3>
+        <ul><li>Communication Protocols &amp; Models</li><li>Data Structures and Algorithms</li><li>Effective Communication</li><li>Operating Systems and Platforms</li><li>Programming with Vectors and Matrices</li></ul>
+      </div>
+      <div class="stage rv">
+        <span class="mono">Later</span>
+        <h3>Later modules</h3>
+        <ul><li>Information Security</li><li>Cloud Computing Fundamentals</li><li>Human Factors in Computer Systems</li><li>Project Management</li><li>Probability &amp; Statistics</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals">
+    <h2 class="rv">Goals</h2>
+    <p class="sub rv">Written for scholarship and admissions reviewers.</p>
+    <p class="rv">I want to become a security analyst who protects organisations that cannot afford large security teams, and who can explain risk in plain language to people who are not technical.</p>
+    <p class="rv">A scholarship would help me put more time and resources into hands-on practice: building a home lab, preparing for certifications and joining competitions.</p>  </section>
+
+  <section id="contact">
+    <h2 class="rv">Get in touch</h2>
+    <p class="sub rv">Write to me below or use the links. Happy to answer questions from admissions and scholarship committees.</p>
+    <div class="contact-grid">
+      <form class="form rv" id="contact-form" novalidate>
+        <h3>Send me a message</h3>
+        <div class="row2">
+          <label for="cf-name">Name<input id="cf-name" type="text" autocomplete="name" placeholder="Your name"></label>
+          <label for="cf-email">Your email<input id="cf-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        </div>
+        <label for="cf-msg">Message<textarea id="cf-msg" rows="5" placeholder="Write your question or message"></textarea></label>
+        <div class="btns">
+          <a class="btn primary" id="cf-mail" href="mailto:thevanjithdeelana@gmail.com">Open in email app</a>
+          <button class="btn" id="cf-copy" type="button">Copy message</button>
+        </div>
+        <p class="form-note" id="cf-status" role="status" aria-live="polite">This opens your own email app with the message filled in. Nothing is sent until you press send there.</p>
+      </form>
+      <div class="contact stagger">
+      <div class="rv">
+        <span class="mono">Email</span>
+        <span id="email">thevanjithdeelana@gmail.com</span><br>
+        <button class="copy" id="copy-email" type="button">Copy email</button>
+      </div>
+      <div class="rv">
+        <span class="mono">LinkedIn</span>
+        <a href="https://linkedin.com/in/thevanjith-deelana-8166a0436" target="_blank" rel="noopener">linkedin.com/in/thevanjith-deelana-8166a0436</a>
+      </div>
+      <div class="rv">
+        <span class="mono">GitHub</span>
+        <a href="https://github.com/thevanjithd-max" target="_blank" rel="noopener">github.com/thevanjithd-max</a>
+      </div>
+      <div class="rv">
+        <span class="mono">CV</span>
+        <span id="cv-note">Available on request by email.</span><br>
+        <button class="copy" id="cv-dl" type="button" hidden>Download CV (PDF)</button>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Thevanjith Deelana</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* Scroll reveal */
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  if(!reduce && 'IntersectionObserver' in window){
+    root.classList.add('anim');
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('show'); });
+  }
+
+  /* Active nav link */
+  var links = {};
+  [].slice.call(document.querySelectorAll('.links a')).forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  if('IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].classList.remove('active'); });
+          if(links[e.target.id]) links[e.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    [].slice.call(document.querySelectorAll('main section')).forEach(function(s){ so.observe(s); });
+  }
+
+  /* Scroll progress */
+  var prog = document.getElementById('prog'), ticking = false;
+  function upd(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    prog.style.transform = 'scaleX(' + p + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(upd); } }, {passive:true});
+  upd();
+
+  /* Typing line */
+  var el = document.getElementById('typed');
+  if(el && !reduce){
+    var words = ['network security','ethical hacking basics','Linux and scripting','secure coding'];
+    var w = 0, c = words[0].length, del = true;
+    var tick = function(){
+      var word = words[w];
+      if(del){
+        c--; el.textContent = word.slice(0, c);
+        if(c === 0){ del = false; w = (w + 1) % words.length; return setTimeout(tick, 250); }
+        return setTimeout(tick, 35);
+      }
+      c++; el.textContent = words[w].slice(0, c);
+      if(c === words[w].length){ del = true; return setTimeout(tick, 1600); }
+      setTimeout(tick, 70);
+    };
+    setTimeout(tick, 2200);
+  }
+
+  /* CV download */
+  var CV_B64 = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9saW5rZWRpbi5jb20vaW4vdGhldmFuaml0aC1kZWVsYW5hLTgxNjZhMDQzNikKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyMDMuMTEyNCA3MzguNjM5NCAzOTYuOTAyOSA3NTAuMDM5NCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNSAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9naXRodWIuY29tL3RoZXZhbmppdGhkLW1heCkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0MDkuOTM2OSA3MzguNjM5NCA1MjYuMDkzNCA3NTAuMDM5NCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNiAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgNSAwIFIgXSAvQ29udGVudHMgMTAgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDkgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BdXRob3IgKFRoZXZhbmppdGggRGVlbGFuYSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIxMjE2NTc1NCswNScwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIxMjE2NTc1NCswNScwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoVGhldmFuaml0aCBEZWVsYW5hIENWKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA2IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjQwNQo+PgpzdHJlYW0KR2IhJEg/JCMhZCZyLGxOJ24qTC9DXz1eTl5VI2tnK18yJ3FSM1dIOVdjUDFcLEFbQlFDbCdDWWFcXUIwcmZoNFEtM0ZBdFN1b11iYj06PDY+TyRbZTdVVWlYVy1oPFtKQm9zPz9SJWZRaVtIIyVFWmxMPytSXTBYNiohKHFEIyJbJyYtUkdtZmhVVHBQJz9vaj1MUkJeMj9qUUIuLlJzUGE6RVw9Sj1MYUdhKy5uXDAjVGM/P1hwbWMxI15kKTVXPjpgKFcpZjNUIzI7Pik8J1dpYChwc0VlKEZaTnE2bmJka0FKc3MsKWdvUj5qUVxwIW1AX0RIIyk8Ql1aTDxaI2FzIjs1W05cQklsWDI4YFxdK2lkbj1yRC4/dVxcZFhsL2RLPFxyQCw1ZGlvOVRxSVFSQCNTIjpcJHJKaTM+P2JgVm1oUWE3c0smNTQ/NSVuSmRcRzxqKSE1UHAlbV04IVdyZU5mPCUsM05kIWIrXXBAU0hvaEhrSzxEQSI5ZTBCSDRqKy9UWEAyK0xWN1lSYDxjPiVCcWRrRnVgcVY+YSkpcVJaQkRkLTVwdDlFU1pPbHByWiFHRFIjITpicmwvbFZQY1xrQS9dSjZPcFM6IU9mR049LV5YXkZFZkM5PGBjR09PczxZRDhtaDBuc05RRFtfRWpnLVA0VGBzTyRKJVJSQmQqNFIka2JOb3RxS0RSO0I/NE4qTWxVT3RtN05wRUdfMEZsNF4pTDU2bCdwJi1fWSNPO1hFI08wYTFSSitIZC9BN0Ixa2lCLGl0JV9sUSlbQE9dJj81QkpBYG0qa1Fval0yMCRYMW9FckUkK0w1QC9dNz5sWWpMKShUNmAxPz1JLEJ0VlA7dXRkN2VLX04zQ2R0L3U0aytQMzdlTUhCPHIxOzQrVzw7SkRSTSs/VGhJMjNqXEhkLUpyc1czVGZtMSthYy0uSGlkRyZKYFs9TU1fLjgzaUVsay4jZENXZHNPSm5EJUdDUlwpOTMtViReLC9hQCZkXjVKWyVuYUxxLmBAcV0iKzBdOTlyV0hrXUY2PExCVSReZjovajpvWyksL1FwWzwjVCorVSxiOzAnPE9PQCk8IjhrazVXVHI+U0opMywlbCFSSnUwZXBmKSNpdWE4VCx0NUohUW88dEc4UUdeK1JWTjlSSV9nXFJCNE9Paz8sL2heOT4uQzZIZ0hCIUQmOUslUj9iLClkc2tEXkJxL10pTyE8IXIwX2lHcGNmKmtpaidNPzp1a1M9Z21sX2piWC5OI3JPNUY/RkJNLXVkbkZwdWdUK0ldazE+ciJCYDlVVDFKcyZvci4wZUssRkxXWDoyRzhQN2tWZmdEW0pLRF4vcyolOWs/TDQtUCRmOmM9RFtGOUEzWiEiJSJINFNpSnBCPThKOiE5JjApSUJ0a2BATGtSQWUtazYhdE8mbGhPLzY2RFZ0Wz5gMzdQZEBlSGpTImRlSF1pPGA0ZTZzaldZSzxJXGhXUUNRYiFpNzFocTpbWFpyLCRwV2dbX1opKFsia0E4dWtvRT9XXVcwb0w1KG5nJkA3OjgkRmooWWA3SEAxJUFGJlpcbFclOUdvM3U9W2g7KiVKOVtuRl4lVUspXkJTYURuR2JbbWk7TyxMV1liQF9KPDs8NkpPK2ErWUtnWVxgIT4vJGEqaUReZVhKJkczVixzXTk6anBAR0gmb2U+VkJdQmQ+QXRRSWZNVjFBSGFXJU9JOlBhOzVeT1JIMVZXazZwcVdsKFNsbCFJUzFfZ0woaWkiXSs+S1d1Z29iciYoWVBXcz9PIkkpUVFpZz1sQEZsQzgzbClTY2RYZkpTYz5adCFjZ2FMKV5yT18+bjRsSFBKOWdFYlxUZURVVT8vXzA4LjRDbjhpQyx0P09VKycqQldAJEskazNfNWQtNXBiSlVZTnE/Zjdfai5VPCtBTSMkYWc0T0hlM1xXXT07ITVAQ1JMZTdaYXBRRXNxL1xyYTozIytKTWVSLEI2QjQlVSgwJyYldWFLanJoXkc/SnI2WCdnMyhWWVpRSyQ8TDMzKSpeR2sqJmEmWTMocnJNcE1rbWBLQ0xcSV1kQ2swTmcjTFA0PGc+SFA7TkprIkxQPWRHR0VvclFnXmo5PGlpRGhFclg3Z2NHbSE9SE50Y2tYZmhRM21BYDRFUjhfaERFRCJ0Tj5fQ245PT9QZ0lBbD9rbyx1UCRaJCdnclIpLDkhIUs2bmVXbV1CQGgtKU1UcDtEI2osXnReI3FlcjQpWDQ5I0MkQmdjTlQ1UiZKNWh1S0BXTlstaWFGLE08TDlCUDc4YC9DJ3ViX3BxNTFFPW5iMVo0PitfPlM9bGRtJ1NFamUsdTglRFwqQVxOZXRgSWJXX1o+IjYxSVJSUVtAJ1NsQkc8Y11rIk4+RylCQkMhUE9SImdpPi1uUV1FVlNpLDkyZ1dabidbdXBrSGZKVEkqLzVhKl0/UGZjQmttWSIvMCR1WzEnVUZZLSddM29kJC82aEA0O291JGtKZlg+YG9oYyxGVmZnNzllVnNGPC1HQjFFO0NvRS1aTC5ySjE6SV8rYj81XzwoWD9uRS5uK2M4XTZSaU8tRylENktQdCQ6XmM8R009cmU5LF9OXTh1IyI1KCxjaW81LCcxUFJgRUU/aTltZ2k2NlRZOW88K0pUJFJtT1Y9aysnaTEtVztNOzhLRzxfc15WcjJgOioqXCk8VWVLalYwKmUtXltLPV5jNlRLdD4rWDc/LCdHMj8mYWNyaS5qVFZGVFchTURiXXBQNjBdRCtycURSVk5FYnBoVGYwcCJoYCNNWWkyPyVQUjUyZlwsU0wjKUZkbixBZCdBXztCLSZsUnUuJDNVQFtbdG1YTG44bUZbYmcnJFhgMlcrVkUtbEN1R0NsTkQnSjdbXUxhcjY0cyY/ZmUmOz0hPTNaQ1BnLihLIVY3VjAxPFkmKEo8Yl9YYSw9T01ncjpOKiQnJFo3KmFANFtlNSJnUSl0clAzMD40WVEpbzB1bS42cTY4JE0wZU9lKjNxJC9vLSYrT2Q8T2wtO2RpPEBScF1hOV5mNSxaRSQzMkohbE5ULTVHLDxmZTMsaS5jXjRUSlRyUU1zPiFzJjlxVl0oRjRYRG5NKThQKl1zYktKXF1idCtiWTtsPnM+PGFSVDMjI2ZIXGdsLitBKGEvOE9yK109ISFkX2NYPXBoRWg2YnJXWW8nZlNUfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNSAwMDAwMCBuIAowMDAwMDAwNzExIDAwMDAwIG4gCjAwMDAwMDA5MzkgMDAwMDAgbiAKMDAwMDAwMTAwNyAwMDAwMCBuIAowMDAwMDAxMzAwIDAwMDAwIG4gCjAwMDAwMDEzNTkgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NGZmODUzNzBkMjIwNTQwNjMxNjJhMmM4ZTI1MDVkOGE+PDRmZjg1MzcwZDIyMDU0MDYzMTYyYTJjOGUyNTA1ZDhhPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA4IDAgUgovUm9vdCA3IDAgUgovU2l6ZSAxMQo+PgpzdGFydHhyZWYKMzg1NgolJUVPRgo=";
+  var cvLink = document.getElementById('cv-link'), cvBtn = document.getElementById('cv-dl'), cvNote = document.getElementById('cv-note');
+  function cvBytes(){
+    var s = atob(CV_B64), n = s.length, u = new Uint8Array(n);
+    for(var i = 0; i < n; i++) u[i] = s.charCodeAt(i);
+    return u;
+  }
+  if(window.claude && window.claude.use){
+    window.claude.use('downloads').then(function(dl){
+      if(!dl) return;
+      var busy = false;
+      var go = function(e){
+        if(e) e.preventDefault();
+        if(busy) return;
+        busy = true;
+        dl.save({filename:'Thevanjith Deelana CV.pdf', data:cvBytes()}).then(function(){
+          if(cvNote) cvNote.textContent = 'CV saved.';
+        }).catch(function(err){
+          if(err && err.code === 'declined') return;
+          if(cvNote) cvNote.textContent = 'Download is not available here. Please request the CV by email.';
+        }).then(function(){ busy = false; });
+      };
+      if(cvLink){ cvLink.textContent = 'Download CV'; cvLink.addEventListener('click', go); }
+      if(cvBtn){ cvBtn.hidden = false; cvBtn.addEventListener('click', go); }
+      if(cvNote) cvNote.textContent = 'Available as a PDF.';
+    }).catch(function(){});
+  }
+
+  /* Contact form: opens the visitor's own email app, never claims a message was sent */
+  var cf = document.getElementById('contact-form');
+  if(cf){
+    var fn = document.getElementById('cf-name'), fe = document.getElementById('cf-email'), fm = document.getElementById('cf-msg');
+    var ml = document.getElementById('cf-mail'), cp = document.getElementById('cf-copy'), st = document.getElementById('cf-status');
+    var TO = 'thevanjithdeelana@gmail.com';
+    var compose = function(){
+      var name = fn.value.trim(), email = fe.value.trim(), msg = fm.value.trim();
+      var sig = (name ? name : '') + (email ? ' (' + email + ')' : '');
+      return {subject: 'Portfolio message' + (name ? ' from ' + name : ''), body: (msg + '\n\n' + sig).trim()};
+    };
+    var refresh = function(){
+      var c = compose();
+      ml.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body);
+    };
+    [fn, fe, fm].forEach(function(el){ el.addEventListener('input', refresh); });
+    cf.addEventListener('submit', function(e){ e.preventDefault(); });
+    ml.addEventListener('click', function(){
+      st.textContent = 'If your email app did not open, use Copy message and send it to ' + TO + '.';
+    });
+    cp.addEventListener('click', function(){
+      var c = compose(), text = 'To: ' + TO + '\nSubject: ' + c.subject + '\n\n' + c.body;
+      var fallback = function(){
+        try{ fm.focus(); fm.select(); st.textContent = 'Copy the selected message text, then email it to ' + TO + '.'; }catch(x){}
+      };
+      try{
+        navigator.clipboard.writeText(text).then(function(){
+          st.textContent = 'Message copied. Paste it into an email to ' + TO + '.';
+        }, fallback);
+      }catch(x){ fallback(); }
+    });
+    refresh();
+  }
+
+  /* Copy email */
+  var btn = document.getElementById('copy-email'), em = document.getElementById('email');
+  if(btn && em){
+    btn.addEventListener('click', function(){
+      var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy email'; }, 1600); };
+      var fallback = function(){
+        try{ var r = document.createRange(); r.selectNodeContents(em); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, press copy'; }catch(e){}
+      };
+      try{ navigator.clipboard.writeText(em.textContent).then(done, fallback); }catch(e){ fallback(); }
+    });
+  }
+})();
+</script>
+
+</body></html>
